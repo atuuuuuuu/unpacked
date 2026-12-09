@@ -36,7 +36,7 @@ jobs:
       # return 200, and keep 404.html as the fallback for anything else.
       - name: Add route pages
         run: |
-          for route in app app/spotify app/instagram app/youtube guides guides/spotify guides/instagram guides/youtube privacy; do
+          for route in app app/spotify app/instagram app/youtube app/compare guides guides/spotify guides/instagram guides/youtube privacy; do
             mkdir -p "dist/$route" && cp dist/index.html "dist/$route/index.html"
           done
           cp dist/index.html dist/404.html
