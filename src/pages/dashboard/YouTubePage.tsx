@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { pickView, useDatasets, useView } from '@/app/data'
+import { latestImport, pickView, useDatasets, useView } from '@/app/data'
 import { AreaChart } from '@/components/charts/AreaChart'
 import { BarChart } from '@/components/charts/BarChart'
 import { Heatmap } from '@/components/charts/Heatmap'
@@ -28,7 +28,7 @@ export default function YouTubePage() {
   const datasets = useDatasets()
   const view = useView()
   const { shown, source, both } = pickView(datasets, 'youtube', view)
-  const d = shown[shown.length - 1]
+  const d = latestImport(shown)
   if (!d) return <EmptyDashboard platform="youtube" />
   return (
     <YouTubeDashboard

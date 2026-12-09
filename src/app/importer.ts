@@ -63,11 +63,11 @@ async function runImport(
 
 const routeFor = (d: Dataset) => `/app/${d.platform}`
 
-export async function importFiles(files: File[]) {
+export async function importFiles(files: File[], opts: { go?: boolean } = { go: true }) {
   if (!files.length) return
   const label = files.length === 1 ? files[0]!.name : `${files.length} files`
   const datasets = await runImport(label, (p) => worker().importFiles(files, p))
-  if (datasets?.[0]) navigate(routeFor(datasets[0]))
+  if (datasets?.[0] && opts.go) navigate(routeFor(datasets[0]))
 }
 
 export async function loadSample(platform: PlatformId, opts: { go?: boolean } = { go: true }) {

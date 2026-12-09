@@ -19,12 +19,13 @@ export const dataStore = createStore<DataState>({
   restored: false,
 })
 
-const MAX_INSTAGRAM = 6
+/** Real exports kept per platform, so two (yours and a friend's, or old and new) can be compared. */
+const MAX_PER_PLATFORM = 6
 
 /**
- * Adds imported datasets. Sample and real data never replace each other. Within each, Spotify and
- * YouTube keep one export (the newest import wins); Instagram keeps several so they can be
- * compared. The dashboard switches to whatever was added last.
+ * Adds imported datasets. Sample and real data never replace each other. Sample data keeps one
+ * copy per platform; real exports keep up to six per platform so they can be compared (the same
+ * file imported twice replaces itself). The dashboard switches to whatever was added last.
  */
 export function addDatasets(incoming: Dataset[]) {
   dataStore.set((s) => {
@@ -33,7 +34,7 @@ export function addDatasets(incoming: Dataset[]) {
     const replaced = new Set<string>()
     for (const d of incoming) {
       const key = `${d.platform}:${d.source}`
-      const multi = d.platform === 'instagram' && d.source === 'file'
+      const multi = d.source === 'file'
       if (!multi && !replaced.has(key)) {
         list = list.filter((x) => x.platform !== d.platform || x.source !== d.source)
         replaced.add(key)
@@ -42,7 +43,7 @@ export function addDatasets(incoming: Dataset[]) {
         list = list.filter(
           (x) =>
             !(
-              x.platform === 'instagram' &&
+              x.platform === d.platform &&
               x.source === 'file' &&
               x.label === d.label &&
               x.exportedAt === d.exportedAt
@@ -52,10 +53,13 @@ export function addDatasets(incoming: Dataset[]) {
       list.push(d)
       view[d.platform] = d.source
     }
-    const ig = list
-      .filter((x) => x.platform === 'instagram' && x.source === 'file')
-      .sort((a, b) => a.exportedAt - b.exportedAt)
-    const drop = new Set(ig.slice(0, Math.max(0, ig.length - MAX_INSTAGRAM)))
+    const drop = new Set<Dataset>()
+    for (const p of new Set(list.map((x) => x.platform))) {
+      const own = list
+        .filter((x) => x.platform === p && x.source === 'file')
+        .sort((a, b) => a.importedAt - b.importedAt)
+      for (const x of own.slice(0, Math.max(0, own.length - MAX_PER_PLATFORM))) drop.add(x)
+    }
     return { ...s, view, datasets: list.filter((x) => !drop.has(x)) }
   })
   persist()
@@ -110,6 +114,14 @@ export function pickView<P extends PlatformId>(list: Dataset[], p: P, view: Data
   const source: Source = view[p] ?? (hasFile ? 'file' : 'sample')
   const shown = all.filter((d) => d.source === source).sort((a, b) => a.exportedAt - b.exportedAt)
   return { shown, source, both: hasFile && hasSample }
+}
+
+/** The export a single-export dashboard shows: the one imported last. */
+export function latestImport<T extends Dataset>(list: T[]): T | undefined {
+  return list.reduce<T | undefined>(
+    (best, d) => (!best || d.importedAt >= best.importedAt ? d : best),
+    undefined,
+  )
 }
 
 export function ofPlatform<P extends PlatformId>(list: Dataset[], p: P): DatasetOf<P>[] {

@@ -12,6 +12,7 @@ import Privacy from '@/pages/Privacy'
 const SpotifyPage = lazy(() => import('@/pages/dashboard/SpotifyPage'))
 const InstagramPage = lazy(() => import('@/pages/dashboard/InstagramPage'))
 const YouTubePage = lazy(() => import('@/pages/dashboard/YouTubePage'))
+const ComparePage = lazy(() => import('@/pages/ComparePage'))
 
 const DASHBOARDS: Record<PlatformId, React.ComponentType> = {
   spotify: SpotifyPage,
@@ -25,6 +26,7 @@ const TITLES: Record<string, string> = {
   '/app/spotify': 'Spotify · Unpacked',
   '/app/instagram': 'Instagram · Unpacked',
   '/app/youtube': 'YouTube · Unpacked',
+  '/app/compare': 'Compare · Unpacked',
   '/guides': 'Export guides · Unpacked',
   '/privacy': 'Privacy · Unpacked',
 }
@@ -47,6 +49,15 @@ export function App() {
     return (
       <AppShell>
         <Library />
+      </AppShell>
+    )
+  }
+  if (path === '/app/compare') {
+    return (
+      <AppShell>
+        <Suspense fallback={<DashboardSkeleton />}>
+          <ComparePage />
+        </Suspense>
       </AppShell>
     )
   }

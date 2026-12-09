@@ -140,6 +140,12 @@ export const GridIcon = (p: P) => (
     <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
   </Icon>
 )
+export const CompareIcon = (p: P) => (
+  <Icon {...p}>
+    <circle cx="9" cy="12" r="6" />
+    <circle cx="15" cy="12" r="6" />
+  </Icon>
+)
 export const WifiOffIcon = (p: P) => (
   <Icon {...p}>
     <path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2.4-1.8M2 9.5a15 15 0 0 1 4.5-2.8M22 9.5A15 15 0 0 0 11 5.1M12 20h.01" />

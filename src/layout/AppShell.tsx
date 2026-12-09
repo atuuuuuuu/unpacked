@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { ofPlatform, useDatasets } from '@/app/data'
 import { importFiles } from '@/app/importer'
 import { Link, usePath } from '@/app/router'
-import { BookIcon, GridIcon, ShieldIcon, UploadIcon } from '@/components/icons'
+import { BookIcon, CompareIcon, GridIcon, ShieldIcon, UploadIcon } from '@/components/icons'
 import { Logo } from '@/components/ui/Logo'
 import type { Dataset, PlatformId } from '@/core/types'
 import { ImportToast } from '@/features/import/ImportToast'
@@ -20,6 +20,7 @@ function status(list: Dataset[], id: PlatformId): 'file' | 'sample' | null {
 const NAV = [
   { to: '/app', label: 'Library', Icon: GridIcon },
   ...PLATFORMS.map((p) => ({ to: `/app/${p.id}`, label: p.name, Icon: p.Icon, id: p.id })),
+  { to: '/app/compare', label: 'Compare', Icon: CompareIcon },
 ]
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -113,7 +114,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label="App"
         className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur-md lg:hidden"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-4 px-2">
+        <div className="mx-auto grid max-w-lg grid-cols-5 px-1">
           {NAV.map((item) => {
             const active = path === item.to
             const s = 'id' in item ? status(datasets, item.id as PlatformId) : null

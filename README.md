@@ -39,6 +39,10 @@ that claim yourself in about a minute.
 Every dashboard has fictional **sample data**, so you can try everything before your export arrives. Each one also
 makes a **share card** (a 1080×1350 PNG drawn on your device).
 
+**Compare** puts two Spotify or YouTube exports side by side: yours and a friend's, or this year and last. It
+shows a taste match score, the artists or channels you share, what only one side has, and the difference in time,
+plays and more. One export is enough to compare two of its years.
+
 <table>
   <tr>
     <td width="66%"><img src="docs/media/spotify-dark.png" alt="Spotify dashboard in dark mode"></td>
