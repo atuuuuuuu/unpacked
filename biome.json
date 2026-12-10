@@ -8,7 +8,9 @@
       "!playwright-report",
       "!test-results",
       "!e2e/.fixtures",
-      "!docs/media"
+      "!docs/media",
+      "!video/node_modules",
+      "!video/out"
     ]
   },
   "formatter": {
@@ -51,6 +53,19 @@
         "rules": {
           "complexity": {
             "noImportantStyles": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["video/**"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noSvgWithoutTitle": "off"
+          },
+          "suspicious": {
+            "noArrayIndexKey": "off"
           }
         }
       }

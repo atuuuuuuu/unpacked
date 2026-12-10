@@ -13,7 +13,7 @@ computed entirely in your browser. No account, no upload, no tracking.
 [![License: MIT](https://img.shields.io/badge/license-MIT-0b7a75.svg)](LICENSE)
 ![Network requests while reading your data: 0](https://img.shields.io/badge/requests%20while%20reading-0-0b7a75)
 
-[**Live demo**](https://atuuuuuuu.github.io/unpacked/) · [Export guides](#getting-your-data) · [How privacy works](#privacy-you-can-verify) · [Contributing](CONTRIBUTING.md)
+[**Live demo**](https://atuuuuuuu.github.io/unpacked/) · [Intro video (27 s)](docs/media/unpacked-intro.mp4) · [Export guides](#getting-your-data) · [How privacy works](#privacy-you-can-verify) · [Contributing](CONTRIBUTING.md)
 
 <img src="docs/media/demo.gif" width="860" alt="Demo: opening the Spotify sample, scrolling the dashboard, switching to Instagram and making a share card">
 
@@ -130,6 +130,21 @@ the page. See [docs/architecture.md](docs/architecture.md) for the full picture 
 | Charts     | d3-scale, d3-shape, hand-built SVG      | Full control over the look at a few KB                                   |
 | Offline    | vite-plugin-pwa (Workbox)               | Installable; works in airplane mode                                      |
 | Quality    | Vitest, Playwright, axe-core, Biome     | Parsers, real browser flows, accessibility, lint                         |
+
+## Intro video
+
+[![Intro video: drop your export, see every play, compare with a friend, nothing leaves your device](docs/media/unpacked-intro-poster.png)](docs/media/unpacked-intro.mp4)
+
+The 27-second intro is code, not an edit: [`video/`](video/) is a [Remotion](https://www.remotion.dev/) project that
+draws every frame in SVG with the app's colours and the fictional sample data. To change and re-render it:
+
+```bash
+cd video
+npm install
+npm run studio   # live preview
+npx remotion render src/index.ts Intro out/unpacked-intro.mp4                  # 1920×1080
+npx remotion render src/index.ts IntroVertical out/unpacked-intro-vertical.mp4 # 1080×1920 for Reels/TikTok/Shorts
+```
 
 ## Deploy
 
